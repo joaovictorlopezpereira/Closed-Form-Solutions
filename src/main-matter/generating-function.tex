@@ -1,6 +1,6 @@
-Vamos tentar, de maneira genérica, descobrir a função geradora para qualquer recurção de ordem 2.
+Vamos tentar, de maneira genérica, descobrir a função geradora para qualquer recorrência de ordem 2.
 
-Começando da seguinte recurção genérica,
+Começando da seguinte recorrência genérica,
 \begin{align*}
   a_{n+2} &= \alpha a_{n+1} + \beta a_{n}, \\
   a_0 &= c, \\
@@ -19,7 +19,7 @@ podemos convertê-la em uma função geradora da seguinte forma:
   \step[\calciff]{Distributiva}{
     A(x) = c + (\alpha A(x) + d - \alpha c)x + \beta A(x)x^2
   }
-  \step[\calciff]{Soma dos dois lados}{
+  \step[\calciff]{Subtração dos dois lados}{
     A(x) - \alpha A(x)x - \beta A(x)x^2 = c + (d - \alpha c)x
   }
   \step[\calciff]{Distributiva}{
@@ -30,12 +30,12 @@ podemos convertê-la em uma função geradora da seguinte forma:
   }
 \end{calcproof}
 
-Com isso, sabemos encontrar a função geradora de qualquer recurção de ordem 2. Agora, vamos nos encaminhar para o método das frações parciais. Primeiro, temos que encontrar as raízes $R_1$ e $R_2$ da polinômio de segundo grau do denominador da função geradora. Aplicando a fórmula de Bhaskara, encontramos
+Com isso, sabemos encontrar a função geradora de qualquer recorrência de ordem 2. Agora, vamos nos encaminhar para o método das frações parciais. Primeiro, temos que encontrar as raízes $R_1$ e $R_2$ do polinômio de segundo grau do denominador da função geradora. Aplicando a fórmula de Bhaskara, encontramos
 \[
   R_1, R_2 = \dfrac{\alpha \pm \sqrt{\alpha^2 + 4 \beta}}{-2 \beta}
 \]
 
-A princípio, esse resultando não parece muito interessante. No entanto, podemos notar que, quando comparamos as raízes com os autovalores encontrados pelo método da diagonalização, temos:
+A princípio, esse resultado não parece muito interessante. No entanto, podemos notar que, quando comparamos as raízes com os autovalores encontrados pelo método da diagonalização, temos:
 \begin{calcproof}
   \start{R_i = \dfrac{\alpha \pm \sqrt{\alpha^2 + 4 \beta}}{-2 \beta}}
   \step[\calciff]{Termo em evidência}{
@@ -45,7 +45,7 @@ A princípio, esse resultando não parece muito interessante. No entanto, podemo
   }
 \end{calcproof}
 
-Assim, temos sabemos como mapear todas as raízes do denominador da função geradora para um autovalor da matriz de transição do sistema dinâmico.
+Assim, sabemos como mapear todas as raízes do denominador da função geradora para um autovalor da matriz de transição do sistema dinâmico.
 
 Esse mapeamento se torna ainda mais interessante quando percebemos que
 
@@ -84,11 +84,11 @@ Agora podemos começar o método das frações parciais.
   }
 \end{calcproof}
 
-Note que na direita temos duas funções geradoras notáveis:
+Note que na direita temos duas funções geradoras notáveis, pois
 \[
-  \dfrac{1}{1 - cx}
+  \dfrac{1}{1 - \lambda x} = \sum_{n \geq 0} \lambda^n x^n
 \]
-é a sequência das potências de $c$. Portanto, encontramos a fórmula fechada dessa recursão!
+é a função geradora da sequência das potências de $\lambda$. Portanto, encontramos a fórmula fechada dessa recorrência!
 
 \[
   a_n = k_1 \lambda_1^n + k_2 \lambda_2^n.
@@ -105,7 +105,7 @@ No entanto, ainda não conhecemos os coeficientes, e, além disso, para ver melh
   }\step[\calciff]{Distributiva}{
     c + (d - \alpha c)x = k_1-k_1\lambda_2x + k_2-k_2\lambda_1x
   }\step[\calciff]{Agrupamento dos termos}{
-    (k_1+k_2) + (-k_1\lambda_2-k_2\lambda_1)x
+    c + (d - \alpha c)x = (k_1+k_2) + (-k_1\lambda_2-k_2\lambda_1)x
   }
 \end{calcproof}
 

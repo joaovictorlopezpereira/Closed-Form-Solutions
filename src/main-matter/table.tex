@@ -35,7 +35,7 @@ Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{b
       Raízes &
       $p(\lambda_i) = 0$ &
       $\lambda_i$ é o fator pelo qual cada componente é multiplicada a cada passo &
-      $Q(R_i) = 0$, com \[R_1 = \frac{1}{\lambda_2} \,\, \text{e} \,\, R_2 = \frac{1}{\lambda_1}\] &
+      $Q(R_i) = 0$, com $R_1 = \dfrac{1}{\lambda_2}$ e $R_2 = \dfrac{1}{\lambda_1}$ &
       as raízes do denominador são os inversos dos autovalores \\
 
       Decomposição em componentes &
@@ -47,8 +47,8 @@ Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{b
       Coeficientes (sistema linear) &
       $V \bar{f}^{(0)} = f^{(0)}$, \ $\bar{f}^{(0)} = V^{-1} f^{(0)}$ &
       escrever o estado inicial como combinação dessas direções &
-      $l_1(1 - \lambda_2 x) + l_2(1 - \lambda_1 x) = c + (d - \alpha c)x \iff V l = f^{(0)}$ &
-      achar os coeficientes das frações parciais: é o mesmo sistema linear, logo $l = \bar{f}^{(0)}$ \\
+      $k_1(1 - \lambda_2 x) + k_2(1 - \lambda_1 x) = c + (d - \alpha c)x \iff V k = f^{(0)}$ &
+      achar os coeficientes das frações parciais: é o mesmo sistema linear, logo $k = \bar{f}^{(0)}$ \\
 
       Evolução por $n$ passos &
       $D^n = \begin{bmatrix} \lambda_1^n & 0 \\ 0 & \lambda_2^n \end{bmatrix}$ &
@@ -59,7 +59,7 @@ Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{b
       Fórmula fechada &
       $f(n) = \bar{f}^{(0)}_1 \lambda_1^n + \bar{f}^{(0)}_2 \lambda_2^n$ &
       o termo $n$ é a soma das contribuições de cada componente &
-      $f(n) = [x^n]\,A(x) = l_1 \lambda_1^n + l_2 \lambda_2^n$ &
+      $f(n) = [x^n]\,A(x) = k_1 \lambda_1^n + k_2 \lambda_2^n$ &
       o termo $n$ é o coeficiente de $x^n$: mesma fórmula \\
 
       Caso de raiz dupla &
