@@ -1,4 +1,4 @@
-Vamos tentar, de maneira genérica, descobrir a função geradora para qualquer recorrência de ordem 2.
+Vamos tentar, de maneira genérica, descobrir a função geradora para qualquer recorrência de ordem 2. A técnica de converter uma recorrência em função geradora e extrair a fórmula fechada por frações parciais é clássica~\cite[cap.~7]{Graham1994}, \cite{Wilf1994}; para o caso de Fibonacci, ver~\cite{Rochford2013}.
 
 Começando da seguinte recorrência genérica,
 \begin{align*}
@@ -8,7 +8,7 @@ Começando da seguinte recorrência genérica,
 \end{align*}
 com $\beta \neq 0$ (senão a recorrência seria de ordem 1) e, como no capítulo anterior, $\alpha^2 + 4\beta \neq 0$, para que as raízes sejam distintas.
 
-podemos convertê-la em uma função geradora da seguinte forma:
+podemos convertê-la em uma função geradora da seguinte forma, passando pela notação de \emph{streams} vista na disciplina~\cite{Paixao2026}:
 \begin{calcproof}[.]
   \start{a_{n+2} = \alpha a_{n+1} + \beta a_{n}}
   \step[\calciff]{Conversão para notação de streams}{
