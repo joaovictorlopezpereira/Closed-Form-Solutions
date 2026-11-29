@@ -6,6 +6,7 @@ Começando da seguinte recorrência genérica,
   a_0 &= c, \\
   a_1 &= d,
 \end{align*}
+com $\beta \neq 0$ (senão a recorrência seria de ordem 1) e, como no capítulo anterior, $\alpha^2 + 4\beta \neq 0$, para que as raízes sejam distintas.
 
 podemos convertê-la em uma função geradora da seguinte forma:
 \begin{calcproof}[.]
@@ -30,7 +31,7 @@ podemos convertê-la em uma função geradora da seguinte forma:
   }
 \end{calcproof}
 
-Com isso, sabemos encontrar a função geradora de qualquer recorrência de ordem 2. Agora, vamos nos encaminhar para o método das frações parciais. Primeiro, temos que encontrar as raízes $R_1$ e $R_2$ do polinômio de segundo grau do denominador da função geradora. Aplicando a fórmula de Bhaskara, encontramos
+Com isso, sabemos encontrar a função geradora de qualquer recorrência de ordem 2. Agora, vamos nos encaminhar para o método das frações parciais. Primeiro, temos que encontrar as raízes $R_1$ e $R_2$ do polinômio de segundo grau do denominador da função geradora. Aplicando a fórmula das raízes da equação quadrática (possível porque $\beta \neq 0$), encontramos
 \[
   R_1, R_2 = \dfrac{\alpha \pm \sqrt{\alpha^2 + 4 \beta}}{-2 \beta}
 \]
@@ -97,10 +98,8 @@ Note que na direita temos duas funções geradoras notáveis, pois
 No entanto, ainda não conhecemos os coeficientes, e, além disso, para ver melhor a relação com o método da diagonalização, vamos ter que continuar massageando o método das frações parciais:
 
 \begin{calcproof}
-  \start{A(x) = \dfrac{c + (d - \alpha c)x}{(1-\lambda_1 x)(1-\lambda_2 x)}}
-  \step[\calciff]{Frações parciais}{
-    \dfrac{c + (d - \alpha c)x}{(1-\lambda_1 x)(1-\lambda_2 x)} = \dfrac{k_1}{1-\lambda_1 x} + \dfrac{k_2}{1-\lambda_2 x}
-  }\step[\calciff]{Multiplicação pelo denominador comum}{
+  \start{\dfrac{c + (d - \alpha c)x}{(1-\lambda_1 x)(1-\lambda_2 x)} = \dfrac{k_1}{1-\lambda_1 x} + \dfrac{k_2}{1-\lambda_2 x}}
+  \step[\calciff]{Multiplicação pelo denominador comum}{
     c + (d - \alpha c)x = k_1(1-\lambda_2x) + k_2(1-\lambda_1x)
   }\step[\calciff]{Distributiva}{
     c + (d - \alpha c)x = k_1-k_1\lambda_2x + k_2-k_2\lambda_1x
@@ -144,4 +143,4 @@ Dessa forma, o sistema se torna
     d &= k_2\lambda_2 + k_1\lambda_1,
   \end{cases}
 \end{gather*}
-que é idêntico ao sistema da diagonalização!
+que é idêntico ao sistema $V \bar{f}^{(0)} = f^{(0)}$ da diagonalização, com $k_i$ no lugar de $\bar{f}^{(0)}_i$!

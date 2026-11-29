@@ -1,9 +1,9 @@
 
 Para ver os dois métodos funcionando com números, considere a recorrência
 \begin{align*}
-  f(n) = 2 f(n-1) + 3 f(n-2), \\
-  f(0) = 1, \\
-  f(1) = 4,
+  f(0) &= 1, \\
+  f(1) &= 4, \\
+  f(n) &= 2 f(n-1) + 3 f(n-2), \quad n \geq 2,
 \end{align*}
 ou seja, $\alpha = 2$, $\beta = 3$, $c = 1$ e $d = 4$. Seus primeiros termos são $1, 4, 11, 34, 101, 304, 911, \dots$
 
@@ -42,9 +42,10 @@ Calculando os autovalores:
     (\lambda - 3)(\lambda + 1) = 0
   }
   \step[\calciff]{Produto nulo}{
-    \lambda_1 = 3 \ \lor \ \lambda_2 = -1
+    \lambda = 3 \ \lor \ \lambda = -1
   }
 \end{calcproof}
+Chamamos $\lambda_1 = 3$ e $\lambda_2 = -1$.
 
 Pelo capítulo da diagonalização, os autovetores são $v_i = \begin{bmatrix} 1 \\ \lambda_i \end{bmatrix}$, então
 \[
