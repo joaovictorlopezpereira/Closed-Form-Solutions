@@ -5,9 +5,9 @@ Considere a recorrência linear definida como
   f(1) &= d, \\
   f(n) &= \alpha f(n-1) + \beta f(n-2), \quad n \geq 2.
 \end{align*}
-Ao longo deste capítulo, supomos que $\alpha^2 + 4\beta \neq 0$, ou seja, que a matriz $A$ definida abaixo tem dois autovalores distintos, $\lambda_1 \neq \lambda_2$. O caso de raiz dupla, em que a diagonalização não se aplica, aparece na última linha da Tabela Comparativa (Capítulo~\ref{chap:tabela}).
+Ao longo deste capítulo, supomos que $\alpha^2 + 4\beta \neq 0$, ou seja, que a matriz $M$ definida abaixo tem dois autovalores distintos, $\lambda_1 \neq \lambda_2$. O caso de raiz dupla, em que a diagonalização não se aplica, aparece na última linha da Tabela Comparativa (Capítulo~\ref{chap:tabela}).
 
-Considerando o método de obtenção de fórmulas fechadas usando diagonalização~\cite[seção~2.8]{LopezPereira2026}, \cite[seção~6.2]{Strang2016}, reescrevemos esse sistema como
+Considerando o método de obtenção de fórmulas fechadas usando diagonalização~\cite[capítulo~2.8]{LopezPereira2026}, \cite[seção~6.2]{Strang2016}, reescrevemos esse sistema como
 \[
   \underbrace{\begin{bmatrix}
     f(n) \\
@@ -17,7 +17,7 @@ Considerando o método de obtenção de fórmulas fechadas usando diagonalizaç�
   \underbrace{\begin{bmatrix}
     0 & 1 \\
     \beta & \alpha
-  \end{bmatrix}}_{A}
+  \end{bmatrix}}_{M}
   \underbrace{\begin{bmatrix}
     f(n-1) \\
     f(n)
@@ -33,26 +33,26 @@ Considerando o método de obtenção de fórmulas fechadas usando diagonalizaç�
 \]
 para $n \geq 1$.
 
-Considerando que $f^{(n)} = A f^{(n-1)}$, temos que $f^{(n)} = A^{n} f^{(0)}$.
+Considerando que $f^{(n)} = M f^{(n-1)}$, temos que $f^{(n)} = M^{n} f^{(0)}$.
 
-Começamos diagonalizando essa matriz $A$ calculando seus autovalores e autovetores. Para encontrar seus autovalores, pela definição de autovalor ($\lambda$ é autovalor de $A$ se existe um vetor $v \neq \bar{0}$ com $Av = \lambda v$):
+Começamos diagonalizando essa matriz $M$ calculando seus autovalores e autovetores. Para encontrar seus autovalores, pela definição de autovalor ($\lambda$ é autovalor de $M$ se existe um vetor $v \neq \bar{0}$ com $Mv = \lambda v$):
 \begin{calcproof}[.]
-  \start{\exists\, v \neq \bar{0} : Av = \lambda v}
+  \start{\exists\, v \neq \bar{0} : Mv = \lambda v}
   \step[\calciff]{Álgebra}{
-    \exists\, v \neq \bar{0} : Av - \lambda I v = \bar{0}
+    \exists\, v \neq \bar{0} : Mv - \lambda I v = \bar{0}
   }
   \step[\calciff]{Distributividade}{
-    \exists\, v \neq \bar{0} : (A - \lambda I) v = \bar{0}
+    \exists\, v \neq \bar{0} : (M - \lambda I) v = \bar{0}
   }
   \step[\calciff]{Teorema da Matriz Inversível}{
-    \det{A - \lambda I} = 0
+    \det{M - \lambda I} = 0
   }
 \end{calcproof}
 
-Com isso, considerando nossa matriz $A$, obtemos:
+Com isso, considerando nossa matriz $M$, obtemos:
 \begin{calcproof}[.]
-  \start{\det{A - \lambda I} = 0}
-  \step[\calciff]{Definição ($A$) e Álgebra}{
+  \start{\det{M - \lambda I} = 0}
+  \step[\calciff]{Definição ($M$) e Álgebra}{
     \det{\begin{bmatrix}
         - \lambda & 1 \\
         \beta & \alpha - \lambda
@@ -68,8 +68,8 @@ Com isso, considerando nossa matriz $A$, obtemos:
 
 Para calcular os autovetores, fazemos:
 \begin{calcproof}[.]
-  \start{(A - \lambda I)v = \bar{0}, \ v \neq \bar{0}}
-  \step[\calciff]{Definição ($A$) e Álgebra}{
+  \start{(M - \lambda I)v = \bar{0}, \ v \neq \bar{0}}
+  \step[\calciff]{Definição ($M$) e Álgebra}{
     \begin{bmatrix}
       -\lambda & 1 \\
       \beta & \alpha - \lambda
@@ -97,7 +97,7 @@ Escolhendo $t = 1$, os autovetores associados a $\lambda_1$ e $\lambda_2$ são $
 
 Dessa forma, obtemos
 \[
-  A
+  M
   =
   \underbrace{\begin{bmatrix}
     1 & 1 \\
@@ -124,7 +124,7 @@ O vetor $\bar{f}^{(0)} = V^{-1} f^{(0)}$ guarda as coordenadas do estado inicial
 \]
 sistema que vai reaparecer no método da função geradora.
 
-Como $f^{(n)} = A^{n} f^{(0)}$, temos que $f^{(n)} = V D^{n} V^{-1} f^{(0)}$. Com isso, temos
+Como $f^{(n)} = M^{n} f^{(0)}$, temos que $f^{(n)} = V D^{n} V^{-1} f^{(0)}$. Com isso, temos
 \[
   \underbrace{\begin{bmatrix}
     f(n) \\
