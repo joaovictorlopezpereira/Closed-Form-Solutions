@@ -12,14 +12,6 @@ This repository contains the LaTeX source code for the final project report of a
 
 Finally, the report demonstrates step-by-step that both techniques yield the exact same closed-form expression.
 
-## Repository Structure
-
-```text
-Closed-Form-Solutions/
-└── source/
-    └── <main-file>.tex   # Main LaTeX source file for the report
-```
-
 ## References
 
 - **Graham, R. L., Knuth, D. E., & Patashnik, O.** (1994). *Concrete Mathematics: A Foundation for Computer Science* (2nd ed.). Reading, MA: Addison-Wesley. ISBN: 978-0201558029.
