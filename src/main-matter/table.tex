@@ -1,7 +1,7 @@
 
 Os dois capítulos anteriores chegaram à mesma fórmula fechada por caminhos que, à primeira vista, parecem diferentes. A tabela da próxima página coloca os dois métodos lado a lado, passo a passo. A primeira coluna diz o que cada linha representa; depois, para cada método, uma coluna mostra o passo em linguagem matemática e a outra diz, em português, o que ele significa.
 
-Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{bmatrix}$ nos dois métodos, $\bar{f}^{(0)} = V^{-1} f^{(0)}$ é o vetor de coordenadas do estado inicial na base de autovetores, e $[x^n]\,A(x)$ denota o coeficiente de $x^n$ na série $A(x)$, ou seja, o termo $f(n)$ da sequência (contando a partir de $n = 0$).
+Na tabela, $M$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{bmatrix}$ nos dois métodos, $\bar{f}^{(0)} = V^{-1} f^{(0)}$ é o vetor de coordenadas do estado inicial na base de autovetores, e $[x^n]\,A(x)$ denota o coeficiente de $x^n$ na série $A(x)$, ou seja, o termo $f(n)$ da sequência (contando a partir de $n = 0$).
 
 \begin{landscape}
   \begin{center}
@@ -21,15 +21,15 @@ Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{b
       \midrule
 
       Representação da recorrência &
-      $f^{(n)} = A^n f^{(0)}$ &
-      o estado anda um passo a cada multiplicação por $A$ &
+      $f^{(n)} = M^n f^{(0)}$ &
+      o estado anda um passo a cada multiplicação por $M$ &
       $A(x) = \sum_{n \geq 0} f(n) x^n = \dfrac{c + (d - \alpha c)x}{1 - \alpha x - \beta x^2}$ &
       a sequência inteira fica guardada numa única função \\
 
       Polinômio associado &
-      $p(\lambda) = \det{A - \lambda I} = \lambda^2 - \alpha \lambda - \beta$ &
+      $p(\lambda) = \det{M - \lambda I} = \lambda^2 - \alpha \lambda - \beta$ &
       equação que decide as taxas de crescimento &
-      $Q(x) = \det{I - xA} = 1 - \alpha x - \beta x^2 = x^2 p(1/x)$ &
+      $Q(x) = \det{I - xM} = 1 - \alpha x - \beta x^2 = x^2 p(1/x)$ &
       polinômio parecido com $p$, com o primeiro e o terceiro coeficientes trocados \\
 
       Raízes &
@@ -39,8 +39,8 @@ Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{b
       as raízes do denominador são os inversos dos autovalores \\
 
       Decomposição em componentes &
-      $A v_i = \lambda_i v_i$, \ $v_i = \begin{bmatrix} 1 \\ \lambda_i \end{bmatrix}$ &
-      direções em que $A$ só estica (ou inverte o sentido): nelas o sistema se desacopla &
+      $M v_i = \lambda_i v_i$, \ $v_i = \begin{bmatrix} 1 \\ \lambda_i \end{bmatrix}$ &
+      direções em que $M$ só estica (ou inverte o sentido): nelas o sistema se desacopla &
       $Q(x) = (1 - \lambda_1 x)(1 - \lambda_2 x)$ &
       quebrar o denominador em fatores simples, um para cada componente \\
 
@@ -52,7 +52,7 @@ Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{b
 
       Evolução por $n$ passos &
       $D^n = \begin{bmatrix} \lambda_1^n & 0 \\ 0 & \lambda_2^n \end{bmatrix}$ &
-      em cada direção, aplicar $A$ $n$ vezes é só multiplicar por $\lambda_i^n$ &
+      em cada direção, aplicar $M$ $n$ vezes é só multiplicar por $\lambda_i^n$ &
       $\dfrac{1}{1 - \lambda_i x} = \sum_{n \geq 0} \lambda_i^n x^n$ &
       cada fração vira uma progressão geométrica de razão $\lambda_i$ \\
 
@@ -63,7 +63,7 @@ Na tabela, $A$ é a mesma matriz $\begin{bmatrix} 0 & 1 \\ \beta & \alpha \end{b
       o termo $n$ é o coeficiente de $x^n$: mesma fórmula \\
 
       Caso de raiz dupla &
-      $\lambda_1 = \lambda_2 = \lambda \implies \nexists\, V, D$ ($V$ inversível, $D$ diagonal) com $A = V D V^{-1}$ &
+      $\lambda_1 = \lambda_2 = \lambda \implies \nexists\, V, D$ ($V$ inversível, $D$ diagonal) com $M = V D V^{-1}$ &
       só existe uma direção de autovetor, e a diagonalização não se aplica &
       $Q(x) = (1 - \lambda x)^2$, \ $\dfrac{1}{(1 - \lambda x)^2} = \sum_{n \geq 0} (n+1) \lambda^n x^n$ &
       o fator repetido gera o termo $n \lambda^n$, e a fórmula passa a ser $f(n) = (p + qn) \lambda^n$ \\

@@ -2,17 +2,17 @@ Vamos tentar, de maneira genérica, descobrir a função geradora para qualquer 
 
 Começando da seguinte recorrência genérica,
 \begin{align*}
-  a_{n+2} &= \alpha a_{n+1} + \beta a_{n}, \\
-  a_0 &= c, \\
-  a_1 &= d,
+  f(0) &= c, \\
+  f(1) &= d, \\
+  f(n+2) &= \alpha f(n+1) + \beta f(n), \quad n \geq 0,
 \end{align*}
 com $\beta \neq 0$ (senão a recorrência seria de ordem 1) e, como no capítulo anterior, $\alpha^2 + 4\beta \neq 0$, para que as raízes sejam distintas.
 
 podemos convertê-la em uma função geradora da seguinte forma, passando pela notação de \emph{streams} vista na disciplina~\cite{Paixao2026}:
 \begin{calcproof}[.]
-  \start{a_{n+2} = \alpha a_{n+1} + \beta a_{n}}
+  \start{f(n+2) = \alpha f(n+1) + \beta f(n)}
   \step[\calciff]{Conversão para notação de streams}{
-    a = c \prec (\alpha a + (d - \alpha c) \prec (\beta a))
+    f = c \prec (\alpha f + (d - \alpha c) \prec (\beta f))
   }
   \step[\calciff]{Conversão para função geradora recursiva}{
     A(x) = c + x(\alpha A(x) + d - \alpha c + x(\beta A(x)))
@@ -92,7 +92,7 @@ Note que na direita temos duas funções geradoras notáveis, pois
 é a função geradora da sequência das potências de $\lambda$. Portanto, encontramos a fórmula fechada dessa recorrência!
 
 \[
-  a_n = k_1 \lambda_1^n + k_2 \lambda_2^n.
+  f(n) = k_1 \lambda_1^n + k_2 \lambda_2^n.
 \]
 
 No entanto, ainda não conhecemos os coeficientes, e, além disso, para ver melhor a relação com o método da diagonalização, vamos ter que continuar massageando o método das frações parciais:
